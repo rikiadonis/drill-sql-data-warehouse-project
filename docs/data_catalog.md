@@ -30,11 +30,25 @@ The Gold Layer is the business-level data representation, structured to support 
    | product_id           | INT           | A unique numerical identifier assigned to the the product for internal tracking and referencing.                | 
    | product_number       | NVARCHAR      | A structured alphanumeric code representing the product, often used for categorization or inventory.            |
    | product_name         | NVARCHAR      | Descriptive name of the product, including key details, such as type, color and size.                           |
-   | category_id          | NVARCHAR      | A unique identifier for the product's category, linking to its high-level classification (e.g., 'Accessories'). |                  |
+   | category_id          | NVARCHAR      | A unique identifier for the product's category, linking to its high-level classification (e.g., 'Accessories'). |                  
    | category             | NVARCHAR      | A broader classification of the product (e.g., 'Clothing') to group related items.                              |
    | subcategory          | NVARCHAR      | A more detailed classification of the product within category, such as product type (e.g., 'Socks').            |
    | maintenance_required | NVARCHAR      | Indicates whether the product requires maintenance (e.g., 'Yes', 'No').                                         |
    | cost                 | INT           | The cost or base price of the product, measured in monetary units.                                              |
    | product_line         | NVARCHAR      | The specific product line or series which the product belongs (e.g,. 'Road').                                   |
    | start_date           | DATE          | The date when the product became available for sale or use, store in..                                          |
-   
+
+3. gold.fact_sales
+   * **Purpose**: Stores transactional sales data for analytical purpose
+   * **Columns**:
+   | **Column Name** | **Data Type** | **Description**                                                                |  
+   |-----------------|---------------|--------------------------------------------------------------------------------|
+   | order_number    | NVARCHAR      | A unique alphanumeric identifier for each sales order                          |
+   | product_key     | NVARCHAR      | Surrogate key linking the order to the product dimension table.                | 
+   | customer_key    | NVARCHAR      | Surrogate key linking the order to the customer dimension table.               |
+   | order_date      | DATE          | The date when the order was placed.                                            |
+   | ship_date       | DATE          | The date when the order was shipped to the customer.                           |
+   | due_date        | DATE          | The date when the order payment was due.                                       |
+   | sales           | INT           | A total monetary value of the sale for the line item, in whole currency units. |
+   | quantity        | INT           | A number of units of the product ordered for the line item.                    |
+   | price           | INT           | The price per unit of the product for the line item, in whole currency units.  | 
