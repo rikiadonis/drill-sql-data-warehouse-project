@@ -19,3 +19,22 @@ The Gold Layer is the business-level data representation, structured to support 
    | gender          | NVARCHAR      | The gender of the customer (e.g., 'Male', 'Female').                                       |
    | birthdate       | DATE          | The date of birth of the customer, formatted YYYY-MM-DD (e.g., '1996-01-01').              |
    | create_date     | DATE          | The date when the customer record was created in the system.                               | 
+
+2. gold.dim_products
+   * **Purpose**: Provides information about the products an their attributes.
+   * **Columns**:
+
+   | **Column Name**      | **Data Type** | **Description**                                                                                                 |
+   |----------------------|---------------|-----------------------------------------------------------------------------------------------------------------|
+   | product_key          | INT           | Surrogate key uniquely identifying each product record in the product dimension table.                          |
+   | product_id           | INT           | A unique numerical identifier assigned to the the product for internal tracking and referencing.                | 
+   | product_number       | NVARCHAR      | A structured alphanumeric code representing the product, often used for categorization or inventory.            |
+   | product_name         | NVARCHAR      | Descriptive name of the product, including key details, such as type, color and size.                           |
+   | category_id          | NVARCHAR      | A unique identifier for the product's category, linking to its high-level classification (e.g., 'Accessories'). |                  |
+   | category             | NVARCHAR      | A broader classification of the product (e.g., 'Clothing') to group related items.                              |
+   | subcategory          | NVARCHAR      | A more detailed classification of the product within category, such as product type (e.g., 'Socks').            |
+   | maintenance_required | NVARCHAR      | Indicates whether the product requires maintenance (e.g., 'Yes', 'No').                                         |
+   | cost                 | INT           | The cost or base price of the product, measured in monetary units.                                              |
+   | product_line         | NVARCHAR      | The specific product line or series which the product belongs (e.g,. 'Road').                                   |
+   | start_date           | DATE          | The date when the product became available for sale or use, store in..                                          |
+   
