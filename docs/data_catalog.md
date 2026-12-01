@@ -17,5 +17,5 @@ The Gold Layer is the business-level data representation, structured to support 
    | country         | NVARCHAR      | The country of residence of the customer (e.g., 'Australia').                              |
    | marital_status  | NVARCHAR      | The marital status of the customer (e.g., 'Married', 'Single').                            |
    | gender          | NVARCHAR      | The gender of the customer (e.g., 'Male', 'Female').                                       |
-   | birthdate       | NVARCHAR      | The date of birth of the customer, formatted YYYY-MM-DD (e.g., '1996-01-01').              |
+   | birthdate       | DATE          | The date of birth of the customer, formatted YYYY-MM-DD (e.g., '1996-01-01').              |
    | create_date     | DATE          | The date when the customer record was created in the system.                               | 
